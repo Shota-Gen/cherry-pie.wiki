@@ -1,4 +1,4 @@
 # Story Map
 
 # Engine Architecture
-[[/git_assets/Engine-Architecture.png]]
+/git_assets/Engine-Architecture.png
