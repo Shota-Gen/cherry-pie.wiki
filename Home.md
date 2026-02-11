@@ -13,4 +13,4 @@ TODO (Assignment Requirements):
 - Add Story Map image copies and architecture diagram where required.
 - Confirm all sections are consistent with the Trello Story Map and feature list.
 
-[GCal.png]
+![GCal](GCal.png)
