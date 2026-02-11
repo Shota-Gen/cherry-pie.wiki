@@ -237,7 +237,7 @@ AR rendering is local to the device; the “engine” part is a combination of:
 - Optional altitude calibration (barometer)
 - ARKit world tracking + mesh reconstruction (LiDAR devices)
 
-### 7.1 (Optional) Report AR Quality Metrics (debug/telemetry)
+### 7.1 Report AR Quality Metrics (debug/telemetry)
 - Endpoint: POST /telemetry/ar
 - Request Body: jitter stats, device model, session length, etc.
 - Use: helps tune sensor fusion later; not required for MVP
