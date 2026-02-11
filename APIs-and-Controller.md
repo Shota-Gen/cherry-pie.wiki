@@ -2,15 +2,6 @@
 
 StudyConnect’s front end (iOS app) communicates with the StudyConnect engine via a REST API (hosted backend) for identity/session, friendship/visibility, study spot persistence, presence (“studying” status), scheduling sessions, and UWB tracking orchestration. The app also calls OS subsystems (CoreLocation, MapKit, ARKit, Nearby Interaction) and Google APIs (OAuth, Calendar) as part of the engine.
 
-## Conventions
-- Base URL: https://api.studyconnect.app
-- Auth: Bearer token (Authorization: Bearer <sessionToken>)
-- Content‑Type: application/json unless noted (multipart)
-- Error format:
-  ```json
-  { "error": { "code": "INVALID_PARAMS", "message": "..." } }
-  ```
-
 ## 1) Identity & Session APIs (OAuth + persistence)
 
 ### 1.1 Create Session (Login)
