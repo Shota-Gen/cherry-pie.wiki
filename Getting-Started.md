@@ -1,1 +1,32 @@
-For now, simply list and provide a link to all 3rd-party tools, libraries, SDKs, and/or APIs your project will rely on directly; that is, you don't need to list libraries that will be installed automatically as dependencies when installing the libraries you rely on directly. List both front-end and back-end dependencies.
+# Getting Started
+
+## Overview
+Short description of how to build and run the project.
+
+## Prerequisites
+- Operating system requirements
+- Tooling requirements
+
+## Front-End Dependencies (Direct)
+- Name: 
+	Link: 
+	Purpose: 
+
+## Back-End Dependencies (Direct)
+- Name: 
+	Link: 
+	Purpose: 
+
+## External Services / APIs (Direct)
+- Name: 
+	Link: 
+	Purpose: 
+
+## Build and Run (Draft)
+1. 
+2. 
+
+## TODO (Assignment Requirements)
+- List and link all direct third‑party tools, libraries, SDKs, and APIs.
+- Split dependencies into front-end and back-end.
+- Add actual build/run steps once stack is finalized.

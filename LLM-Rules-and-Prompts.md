@@ -1,1 +1,36 @@
-(5% of Project Documentation grade). You are allowed to use LLMs to build your project and/or documentation. List all the LLM(s) you have used and found most helpful in completing the project. If you have not used any LLM, you can pledge, "We have not used any LLM to complete this project," and your "LLM Prompt" documentation grade will be re-distributed to your "Model and Engine" and "APIs and Controller" documentations. However, it is an Honor Code violation to say so if you have actually used one. If you have used LLM(s), list in this documents your rule file and a well-organized record of the prompts you used to build the project and/or its documentation. [Sample Rule File](https://umich.instructure.com/courses/818091/files/folder/Sample%20Images?preview=44750330)
+# LLM Rules and Prompts
+
+## LLM Usage Declaration
+- Status: 
+	- Option A: We have not used any LLM to complete this project.
+	- Option B: We have used LLMs for this project (list below).
+
+## LLMs Used
+- LLM Name: 
+	Provider: 
+	Purpose: 
+
+## Rule File
+- Link to rule file (if any): 
+- Summary of key rules: 
+
+## Prompt Log
+Organize prompts by date or by task area.
+
+### Prompts for Documentation
+- Date: 
+	Task: 
+	Prompt: 
+	Output Summary: 
+
+### Prompts for Implementation
+- Date: 
+	Task: 
+	Prompt: 
+	Output Summary: 
+
+## TODO (Assignment Requirements)
+- Choose the correct LLM usage declaration.
+- List all LLMs used with purposes.
+- Add rule file link and summary if applicable.
+- Add a complete, organized prompt log.
