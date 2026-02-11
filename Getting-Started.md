@@ -7,7 +7,7 @@ This page lists all direct third‑party tools, libraries, SDKs, and APIs StudyC
 - macOS (for iOS development)
 - Xcode (iOS build + simulator)
 
-## Front-End Dependencies (Direct)
+## Front-End Dependencies
 - Apple CoreLocation
 	Link: https://developer.apple.com/documentation/corelocation
 	Purpose: location updates + geofencing for study spots
@@ -28,12 +28,12 @@ This page lists all direct third‑party tools, libraries, SDKs, and APIs StudyC
 	Link: https://developers.google.com/identity/sign-in/ios
 	Purpose: OAuth 2.0 authentication and ID token acquisition
 
-## Back-End Dependencies (Direct)
+## Back-End Dependencies
 - PostgreSQL
 	Link: https://www.postgresql.org/
 	Purpose: persistent storage for users, friendships, study spots, sessions
 
-## External Services / APIs (Direct)
+## External Services / APIs
 - Google OAuth 2.0 / OpenID Connect
 	Link: https://developers.google.com/identity/protocols/oauth2
 	Purpose: identity verification and token exchange
@@ -42,7 +42,7 @@ This page lists all direct third‑party tools, libraries, SDKs, and APIs StudyC
 	Link: https://developers.google.com/calendar/api
 	Purpose: scheduling, FreeBusy queries, event creation
 
-## Build and Run (Draft)
+## Build and Run
 1. Install Xcode and open the iOS project.
 2. Configure Google Sign‑In and Calendar API credentials.
 3. Start the backend server and database (details TBD).
