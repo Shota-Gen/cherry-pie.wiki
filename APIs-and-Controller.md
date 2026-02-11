@@ -26,8 +26,8 @@ Validates Google ID token (JWT) and creates an app session.
     "sessionToken": "sc_sess_abc123",
     "user": {
       "uid": "google_uid_456",
-      "displayName": "Ayah",
-      "email": "ayah@umich.edu",
+      "displayName": "John Doe",
+      "email": "john.doe@example.com",
       "profilePhotoUrl": "https://..."
     }
   }
@@ -142,7 +142,7 @@ Notes (engine logic):
     "friends": [
       {
         "uid": "google_uid_999",
-        "displayName": "Josh",
+        "displayName": "John Doe",
         "profilePhotoUrl": "https://...",
         "isStudying": true,
         "visibility": "CLOSE",
@@ -180,11 +180,11 @@ Notes:
 - Request Body:
   ```json
   {
-    "title": "EECS 485 grind",
+    "title": "Study Session",
     "dateRangeStart": "2026-02-12",
     "dateRangeEnd": "2026-02-14",
     "durationMinutes": 90,
-    "invitees": ["friend1@umich.edu", "friend2@umich.edu"],
+    "invitees": ["john.doe@example.com", "jane.doe@example.com"],
     "preferredSpots": ["spot_123"]
   }
   ```
