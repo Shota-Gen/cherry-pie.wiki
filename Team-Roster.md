@@ -1,14 +1,13 @@
 # Team Roster
 
-## Members
-- Full Name: 
-  Role: 
-  Contribution (Draft): 
+## Members (Full Names)
+- Shota — Project Manager, Database
+- Ayah — Frontend, AR
+- Jawad — Frontend, AR
+- Josh — Study Spots
+- David — Profile, Handyman
+- Jeffrey — Precise Location
+- Anant — Google Calendar Integration
 
-## Contribution Notes
-- What should visitors or potential employers know about each member’s contribution?
-- What should a recommendation letter highlight?
-
-## TODO (Assignment Requirements)
-- List all team members by full name.
-- Add brief contribution statements (can be expanded later).
+## Contribution Notes (Draft)
+For now, each member is listed with their intended focus area. Detailed contribution statements will be added later in the term.
