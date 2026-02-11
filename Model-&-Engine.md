@@ -1,7 +1,7 @@
 # Model and Engine
 
 ## Story Map
-
+![Story Map Diagram](Story-Map.png)
 
 ## Engine Architecture (Block Diagram)
 ![Engine Architecture Diagram](Engine-Architecture.png)
