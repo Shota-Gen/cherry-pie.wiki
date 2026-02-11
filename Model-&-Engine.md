@@ -1,4 +1,4 @@
 # Story Map
 
 # Engine Architecture
-/git_assets/Engine-Architecture.png
+![Engine Architecture](git_assets/Engine-Achitecture.png)
