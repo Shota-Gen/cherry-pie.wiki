@@ -1,12 +1,13 @@
 # Model and Engine
 
 ## Story Map
-![StudyConnect Story Map](LogIn.png)
+
 
 ## Engine Architecture (Block Diagram)
 ![Engine Architecture Diagram](Engine-Architecture.png)
 
 ## Log In / Identity Management
+![StudyConnect Story Map](LogIn.png)
 
 ### User Authentication
 StudyConnect uses Google Sign‑In SDK for OAuth 2.0 authentication and a PostgreSQL database for identity/session persistence. The app interfaces with Google Sign‑In to authenticate a user and obtain a secure JSON Web Token (JWT). The JWT is passed to the backend `IdentityManager`, which validates it against Google’s public keys. On success, the session is created and persisted to PostgreSQL.
