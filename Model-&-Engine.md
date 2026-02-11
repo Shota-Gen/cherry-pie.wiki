@@ -6,7 +6,7 @@
 ## Engine Architecture (Block Diagram)
 ![Engine Architecture Diagram](Engine-Architecture.png)
 
-## Log In / Identity Management (Owner: John Doe)
+## Log In / Identity Management
 
 ### User Authentication
 StudyConnect uses Google Sign‑In SDK for OAuth 2.0 authentication and a PostgreSQL database for identity/session persistence. The app interfaces with Google Sign‑In to authenticate a user and obtain a secure JSON Web Token (JWT). The JWT is passed to the backend `IdentityManager`, which validates it against Google’s public keys. On success, the session is created and persisted to PostgreSQL.
@@ -22,7 +22,7 @@ To improve performance, the app maintains a local cache via `UserAccountControll
 ## Social Discovery & Visibility Logic
 StudyConnect implements a handshake protocol plus granular visibility. The engine checks that a mutual “Accepted” status exists in `FriendshipDB` before sharing location pings. A filtering algorithm determines the level of detail returned based on visibility tier. Close friends can see exact study‑spot detail, while other tiers receive coarse or hidden information.
 
-## Study Spots (Owner: John Doe)
+## Study Spots
 
 ### Adding Your Own Study Spots
 StudyConnect allows the user to create custom study spots by dragging a rectangle on the map. Once created, it is uploaded to the database under the user’s `StudySpots`.
@@ -45,7 +45,7 @@ The app uses CoreLocation to determine whether a user is within a StudySpot rect
 ### Displaying Studying Friends
 When the map opens, StudyConnect queries the backend for friends who are studying and renders profile pictures + usernames using MapKit annotations.
 
-## GCal / Scheduling (Owner: John Doe)
+## GCal / Scheduling
 
 The GCal integration begins with Google OAuth, where the app requests calendar scopes and receives an authorization code. The code is exchanged for access/refresh tokens, which are encrypted and stored in the database tied to the user’s device ID. This enables persistent, permissioned access to the user’s Google Calendar.
 
@@ -55,13 +55,13 @@ When session setup begins, an LLM‑assisted tool call constructs a Google Calen
 
 ![Calendar Integration](GCal.png)
 
-## Precise Location (Owner: John Doe)
+## Precise Location
 
 Precise location begins when a user decides to track another user in a study spot. The request is submitted to the server via a REST endpoint. The server signs and returns a token to the tracker and a corresponding token to the tracked device. These tokens authorize the Nearby Interaction session.
 
 The tracker uses Apple’s Nearby Interaction framework to start UWB tracking. Round‑trip time and angle data compute relative distance and direction, which is relayed to the AR component. Both devices stream barometer readings for altitude calibration. When users are within ~1 meter, tracking stops and the tracker submits its token to end the session.
 
-## AR Navigation (Owner: John Doe)
+## AR Navigation
 
 Once UWB tracking is activated, the app prompts the user to start AR navigation. After a friend is selected, an AR session initializes.
 
