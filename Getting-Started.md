@@ -47,7 +47,3 @@ This page lists all direct third‑party tools, libraries, SDKs, and APIs StudyC
 2. Configure Google Sign‑In and Calendar API credentials.
 3. Start the backend server and database (details TBD).
 4. Run the iOS app on simulator or device.
-
-## TODO (Assignment Requirements)
-- Confirm final backend stack and hosting provider.
-- Add exact build/run steps and environment setup.

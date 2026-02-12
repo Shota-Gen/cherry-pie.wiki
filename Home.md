@@ -8,8 +8,3 @@ Table of Contents:
 5. [View UI/UX](View-UI-UX)
 6. [Team Roster](Team-Roster)
 
-TODO (Assignment Requirements):
-- Ensure each page below is fully completed per the spec.
-- Add Story Map image copies and architecture diagram where required.
-- Confirm all sections are consistent with the Trello Story Map and feature list.
-
