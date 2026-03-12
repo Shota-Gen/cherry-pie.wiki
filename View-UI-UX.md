@@ -16,26 +16,21 @@ To support that goal, the product uses a simple bottom-tab architecture with fou
 
 The end-to-end flow map is shown below.
 
-![StudyConnect UI/UX Flow Map](FlowMap.png)
+<img src="FlowMap.png" alt="StudyConnect UI/UX Flow Map" width="520" />
 
 ## 2) Key Screens (Final Mockups)
-
-### Login and First Entry
-Google sign-in is the first gate so user identity is stable across friends, sessions, and calendar-based scheduling.
-
-![Login Screen](LogIn.png)
 
 ### Map-First Home Experience
 The app opens to the map because location and proximity are the main value of StudyConnect. Friends nearby and study zones are visible immediately without extra navigation.
 
-![Map Screen](Exported%20Figma/Map.png)
+<img src="Exported%20Figma/Map.png" alt="Map Screen" width="320" />
 
 ### Friends List and Social Actions
 The Friends tab centralizes social actions (view nearby friends, add by UID, remove friends, and see pending session activity).
 
-![Friends Screen](Exported%20Figma/Friends.png)
-![Add Friend](Exported%20Figma/Add%20Friend.png)
-![Delete Friend](Exported%20Figma/Delete%20Friend.png)
+<img src="Exported%20Figma/Friends.png" alt="Friends Screen" width="320" />
+<img src="Exported%20Figma/Add%20Friend.png" alt="Add Friend" width="320" />
+<img src="Exported%20Figma/Delete%20Friend.png" alt="Delete Friend" width="320" />
 
 ### Private Session Creation
 Private session creation is broken into lightweight steps so users can complete scheduling quickly:
@@ -43,23 +38,23 @@ Private session creation is broken into lightweight steps so users can complete 
 2. Pick date/time constraints
 3. Review candidate availability and confirm
 
-![Select Friends for Session](Exported%20Figma/Session_%20Select%20Friends.png)
-![Find Availability](Exported%20Figma/Find%20Availability.png)
-![Session Details](Exported%20Figma/Session%20Details.png)
+<img src="Exported%20Figma/Session_%20Select%20Friends.png" alt="Select Friends for Session" width="320" />
+<img src="Exported%20Figma/Find%20Availability.png" alt="Find Availability" width="320" />
+<img src="Exported%20Figma/Session%20Details.png" alt="Session Details" width="320" />
 
 ### Profile and Privacy Controls
 Settings are placed in Profile for predictable access. Ghost Mode is intentionally prominent because visibility control is a trust-critical feature.
 
-![Profile Screen](Exported%20Figma/Profile.png)
-![Settings Screen](Exported%20Figma/Settings.png)
-![Ghost Mode Enabled](Exported%20Figma/Settings%20-%20ghost%20mode%20on.png)
+<img src="Exported%20Figma/Profile.png" alt="Profile Screen" width="320" />
+<img src="Exported%20Figma/Settings.png" alt="Settings Screen" width="320" />
+<img src="Exported%20Figma/Settings%20-%20ghost%20mode%20on.png" alt="Ghost Mode Enabled" width="320" />
 
 ### AR Entry and Navigation
 AR mode appears contextually (only when nearby enough) to reduce accidental use and avoid cluttering the main map UI.
 
-![AR Navigation Popup](Exported%20Figma/AR%20Navigation%20Popup.png)
-![AR Friend Selection](Exported%20Figma/AR%20Navigation_%20Select%20Friends.png)
-![AR Camera View](Exported%20Figma/AR%20Camera.png)
+<img src="Exported%20Figma/AR%20Navigation%20Popup.png" alt="AR Navigation Popup" width="320" />
+<img src="Exported%20Figma/AR%20Navigation_%20Select%20Friends.png" alt="AR Friend Selection" width="320" />
+<img src="Exported%20Figma/AR%20Camera.png" alt="AR Camera View" width="320" />
 
 ## 3) Design Decisions and Justification
 
