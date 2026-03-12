@@ -21,7 +21,7 @@ Flow map:
 ## 2) Final Mockup Screens
 
 ### Map Home
-<img src="Exported%20Figma/Map.png" alt="Map Screen" width="320" />
+<img src="Exported%20Figma/Map.png" alt="Map Screen" width="230" />
 
 ### Friends and Friend Actions
 <table>
