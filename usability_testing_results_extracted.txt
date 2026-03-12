@@ -1,0 +1,115 @@
+
+SLIDE 1
+CherryPie
+Turn campus into your social study map.
+StudyConnect
+Presents
+
+[Visual note: Title slide with project branding and tagline]
+
+--------------------------------------------------
+
+SLIDE 2
+Mockup Usability Testing Results
+
+[Visual note: Large section title slide introducing usability testing results]
+
+--------------------------------------------------
+
+SLIDE 3
+Tester | Recorder | Test Participant | YT Link
+
+Josh | David | Varun | Link
+Anant | Shota | Swesik | Link
+Jeffrey | Shota | Tingrui | Link
+Josh | David | Marcella | Link
+Jawad | Ayah | Ismael | Link
+Jawad | Ayah | Zixiao | Link
+Shota | Jeffrey | Anthony | Link
+
+Usability Tests
+
+[Visual note: Table listing usability test sessions with testers, recorders, participants, and video links]
+
+--------------------------------------------------
+
+SLIDE 4
+"Best of" moments
+Link
+https://youtu.be/nqppkZz1bpA
+
+[Visual note: Image showing a phone on a table during usability testing. Slide likely links to a highlight video of testing moments]
+
+--------------------------------------------------
+
+SLIDE 5
+Summary of Findings
+
+Qualitatively
+
+All tasks were intuitive and accomplished by every user except for:
+- Inviting friends to a study session (most struggled task)
+- Accepting a study session invite
+
+Suggested alternative flows for inviting friends:
+- Tapping a friend from the friends list
+- Having a different button or section to trigger session creation
+
+Other suggestions:
+- Having a page to see all your participating study sessions
+- Ability to search for a specific friend in the friends list
+
+[Visual note: Bullet point summary slide of qualitative usability feedback]
+
+--------------------------------------------------
+
+SLIDE 6
+Numerical Results
+
+Tasks Evaluation Metrics (% success)
+
+Add a friend <= 20 seconds & <= 4 clicks : 100%
+Delete a friend <= 20 seconds & <= 4 clicks : 100%
+Invite to a Study Session <= 20 seconds & <= 4 clicks : 57%
+Accept a Study Session Invite <= 20 seconds & <= 4 clicks : 85%
+Enable Ghost Mode <= 20 seconds & <= 4 clicks : 100%
+Find Friend via AR Navigation <= 20 seconds & <= 4 clicks : 100%
+
+[Visual note: Table summarizing quantitative usability testing metrics]
+
+--------------------------------------------------
+
+SLIDE 7
+Changes to UI/UX Design
+
+[Visual note: Section divider slide introducing UI/UX changes]
+
+--------------------------------------------------
+
+SLIDE 8
+Problem: Study Session Confusion
+
+- Removed "connect to google account" button/flow required to access study sessions feature
+- Features related to study sessions were the most difficult for users to navigate to
+- By removing this 1 step/page, it will alleviate the friction that caused users to be confused
+
+Video Timestamp: 0:54-3:30
+
+[Visual note: Slide includes a screenshot of the Friends page UI showing a "Connect to Google Account" section]
+
+--------------------------------------------------
+
+SLIDE 9
+Once users no longer need to see the first page, study session features become much more clear
+
+[Visual note: Two side-by-side UI mockups comparing the old flow and the improved flow for study sessions]
+
+--------------------------------------------------
+
+SLIDE 10
+Solution: Users log into app with Google
+
+- Have users log into the app with a Google account initially
+- This removes the need for users to log in twice (once for the app and again for the study session feature integrated with Google Calendar)
+
+[Visual note: Mobile sign-in screen showing "Sign in with Google" for StudyConnect]
