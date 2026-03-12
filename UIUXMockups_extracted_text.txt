@@ -1,0 +1,97 @@
+CherryPie
+Turn campus into your social study map.
+StudyConnect
+Presents
+
+UI/UX flow map
+
+Figma Link
+
+App Login
+Initial Sign In via Google:
+- User is required to sign in to the app using a Google account
+  - Leads into the main home/map screen
+
+Friends List:
+- Accessible from the bottom nav bar
+- Lists all added friends w/ their profile picture, full name, current location if they’re in a study zone, and distance.
+  List is ranked by proximity to the user.
+- 2 Main functions for the friends list:
+  - Select and hold any friend to go into delete friends mode, where you can remove friends
+  - Click on the plus icon in the top right to add a friend by their UID
+
+Private Session Creation
+Private study session creation:
+- When there’s a pending session invite for you, it’ll show up on your friends list screen
+- Click on the “create new private session button”:
+  - Select which friends to send the invite to
+  - Choose date range, session duration, and earliest start & latest end times
+  - App returns and finds the best times based on everyone’s availability
+
+User Settings
+Profile:
+- Accessible from the main nav bar
+- Ability to change profile settings and future not implemented settings:
+  - Edit profile, change password, or toggle ghost mode & push notifications
+  - Edit profile picture, name, major, year
+
+AR Navigation:
+- Once you are in a study spot and nearby enough to a friend, ability to use AR navigation is available and a pressable popup shows up on the map screen
+  - You select 1 friend to navigate to
+  - Opens up an AR camera where it’ll show where your friend is exactly at so the user can navigate to them
+
+Usability Testing Script
+
+A. Greetings and Introduction:
+Hello, my name is (insert name), and I’m a developer for this app. Before we start, I want to make sure of a few things about this process. First of all, this session is meant to test the app itself, not you as a user. You are welcome to end the test at any time by letting me know that you do not want to continue. Throughout the test, please do your best to think aloud and ask questions. You must explicitly confirm that you have completed, or failed to complete, a task by saying, "I'm done." A test account has been set up for you to use during this test.
+
+B. Research Questions:
+1. How easily can a user add a friend
+2. How easily can users broadcast intent to study to a friend group using GCal?
+3. How easily can a user accept a session invite
+4. How easily can a user enter AR mode
+5. How easily can users toggle between visibility modes?
+6. How easily can users get to friends via AR
+7. How quickly can users find if their friends are in study zones
+8. How easily can users create a new Study Zone
+
+C. Tasks:
+1. How easily can a user add a friend (flow 1)
+   a. Add a friend to account
+   b. (Optional) Check if friend is added
+2. How easily can users broadcast intent to study to a friend group using GCal?
+   a. Invite your friends to a public study session
+3. How easily can a user accept a session invite
+   a. You’ve been invited to a session, try to join it (flow 2)
+4. How easily can users toggle between visibility modes?
+   a. Turn ghost mode on
+5. How easily can users get to friends via AR (flow 3)
+   a. Return back to map view
+   b. You are now in close proximity to one of your friends. Switch into AR mode to find them.
+6. How quickly can users find if their friends are in study zones
+   a. Not in UI mockup
+7. How easily can users create a new Study Zone
+   a. Not in UI mockup
+
+D. Evaluation Metric:
+All tasks should take <= 20 seconds and <= 4 clicks
+
+Pre-Test:
+1. Have you ever used a location tracking app before like FindMy?
+2. Have you ever found your friend by using this app?
+3. Have you used a social media app?
+4. Do you use Google Calendar for scheduling your day?
+5. Have you ever used AR on your phone?
+
+Post-Test:
+1. Were there any tasks that were difficult to complete?
+2. Are there any features that you think are not necessary to the app?
+3. Did you find the app to be intuitive?
+4. Do you have any suggestions for improving the app or features you would want to have?
+
+Mockup
+Figma Prototype Link
+Used Tools: Google Stick, Figma
+
+Usability Testing Pilot Run Video
+Link
