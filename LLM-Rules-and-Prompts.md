@@ -14,7 +14,7 @@
 	**Purpose:** Ideation, architectural discussions, formatting rules, and brainstorming.
 
 ## Rule File
-- **Link to rule file:** [ios-app/studyconnect/RULES.md](../ios-app/studyconnect/RULES.md) (or similar relative path depending on wiki setup)
+- **Link to rule file:** [ios-app/studyconnect/RULES.md](RULES.md)
 - **Summary of key rules:**
   - **Modern Swift & SwiftUI conventions only** (Swift 5.9+, prefer Swift 6.2).
   - **State Management:** Use `@Observable` over `ObservableObject`; prefer `@State` and `@Environment` instead of `@StateObject`, `@ObservedObject`, `@EnvironmentObject`, and `@Published`.
