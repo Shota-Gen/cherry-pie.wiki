@@ -32,9 +32,9 @@ iOS App (Swift 6, SwiftUI)
 Authentication is handled entirely client-side via Google Sign-In SDK + Supabase token exchange. There is no custom auth endpoint on the backend.
 
 ### 1.1 Google Sign-In Flow (iOS-side)
-- **Implementation:** [`SupabaseManager.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/SupabaseManager.swift)
+- **Implementation:** [`SupabaseManager.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/SupabaseManager.swift)
 - **Flow:**
-  1. User taps "Sign in with Google" on [`LoginView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Core/LoginView.swift)
+  1. User taps "Sign in with Google" on [`LoginView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Core/LoginView.swift)
   2. Google Sign-In SDK returns an ID token + server auth code (with calendar scopes)
   3. `SupabaseManager.signInWithGoogle()` exchanges the ID token with Supabase via `signInWithIdToken()`
   4. Supabase creates/returns an auth session
@@ -42,12 +42,12 @@ Authentication is handled entirely client-side via Google Sign-In SDK + Supabase
   6. `linkDeviceToUser()` associates the device ID with the user
 
 ### 1.2 Profile CRUD (iOS-side, direct Supabase)
-- **Implementation:** [`ProfileService.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/ProfileService.swift)
+- **Implementation:** [`ProfileService.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/ProfileService.swift)
 - **Methods:**
   - `fetchMyProfile()` -- reads user row from `public.users`
   - `updateProfile(displayName, major, universityYear)` -- updates profile fields
   - `updateGhostMode(isInvisible)` -- toggles `is_invisible` flag
-- **UI:** [`ProfileView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Tabs/ProfileView.swift), [`EditProfileView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Profile/EditProfileView.swift)
+- **UI:** [`ProfileView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Tabs/ProfileView.swift), [`EditProfileView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Profile/EditProfileView.swift)
 
 ---
 
@@ -56,22 +56,22 @@ Authentication is handled entirely client-side via Google Sign-In SDK + Supabase
 Friendships are managed directly via the Supabase client. The `friends` table uses a dual-entry model: each accepted friendship creates two rows (A->B and B->A).
 
 ### 2.1 Friend Requests
-- **Implementation:** [`FriendRequestService.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/FriendRequestService.swift)
+- **Implementation:** [`FriendRequestService.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/FriendRequestService.swift)
 - **Methods:**
   - `sendRequest(toUserId)` -- inserts a row in `friends` with `status = "pending"`
   - `getIncomingRequests()` -- queries `friends` where `friend_id = currentUser` and `status = "pending"`, hydrates sender profiles
   - `acceptRequest(fromUserId)` -- updates status to "accepted" and inserts the reverse row
   - `rejectRequest(fromUserId)` -- deletes the pending request row
-- **UI:** [`AddFriendView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Friends/AddFriendView.swift), [`FriendRequestRowView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/FriendRequestRowView.swift)
+- **UI:** [`AddFriendView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Friends/AddFriendView.swift), [`FriendRequestRowView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/FriendRequestRowView.swift)
 
 ### 2.2 Friends List & Management
-- **Implementation:** [`FriendsService.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/FriendsService.swift)
+- **Implementation:** [`FriendsService.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/FriendsService.swift)
 - **Methods:**
   - `getFriendsList()` -- queries accepted friends with profile hydration and study spot info via RPC
   - `addFriend(userId)` -- inserts bidirectional friend rows
   - `deleteFriends([userIds])` -- removes both directions of the friendship
   - `getFriendsInSameStudySpot()` -- calls `get_friends_in_same_study_spot` RPC (PostGIS query)
-- **UI:** [`FriendsView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Tabs/FriendsView.swift), [`DeleteFriendsView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Friends/DeleteFriendsView.swift)
+- **UI:** [`FriendsView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Tabs/FriendsView.swift), [`DeleteFriendsView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Friends/DeleteFriendsView.swift)
 
 ---
 
@@ -79,7 +79,7 @@ Friendships are managed directly via the Supabase client. The `friends` table us
 
 Study spot data lives in Supabase (PostGIS geofences), but queries are routed through the FastAPI backend which calls Supabase RPC functions.
 
-**Router:** [`backend-api/routers/studyspots.py`](https://github.com/nicorivas/cherry-pie/blob/main/backend-api/routers/studyspots.py) (prefix: `/studyspots`)
+**Router:** [`backend-api/routers/studyspots.py`](https://github.com/Shota-Gen/cherry-pie/blob/main/backend-api/routers/studyspots.py) (prefix: `/studyspots`)
 
 ### 3.1 List All Study Spots
 - **Endpoint:** `GET /studyspots/v1/public/`
@@ -95,7 +95,7 @@ Study spot data lives in Supabase (PostGIS geofences), but queries are routed th
     }
   ]
   ```
-- **iOS caller:** [`StudySpotService.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/StudySpotService.swift) -- `getStudySpots()`
+- **iOS caller:** [`StudySpotService.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/StudySpotService.swift) -- `getStudySpots()`
 
 ### 3.2 Get User's Current Study Spot
 - **Endpoint:** `GET /studyspots/v1/user-spot/{user_id}`
@@ -117,25 +117,25 @@ Study spot data lives in Supabase (PostGIS geofences), but queries are routed th
     }
   ]
   ```
-- **iOS caller:** [`StudySpotService.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/StudySpotService.swift) -- `getActiveUsers(userId)`
+- **iOS caller:** [`StudySpotService.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/StudySpotService.swift) -- `getActiveUsers(userId)`
 
 ---
 
 ## 4) Presence Engine (CoreLocation + Supabase Trigger)
 
 ### How It Works
-1. [`LocationManager.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/LocationManager.swift) uses iOS 17+ `CLLocationUpdate.liveUpdates()` for continuous location tracking
+1. [`LocationManager.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/LocationManager.swift) uses iOS 17+ `CLLocationUpdate.liveUpdates()` for continuous location tracking
 2. Each update calls `SupabaseManager.updateLocation()`, which writes `last_known_lat`, `last_known_lng`, and `altitude` to the user's row in `public.users`
-3. A PostgreSQL trigger (`trg_update_user_study_spot`, defined in [`20260414300001_auto_update_study_spot.sql`](https://github.com/nicorivas/cherry-pie/blob/main/supabase/migrations/20260414300001_auto_update_study_spot.sql)) fires on every location update and calls `update_user_study_spot()` -- a PostGIS function that uses `ST_Contains` to auto-set the `study_spot` column to whichever geofenced spot contains the user's coordinates (or NULL if none)
+3. A PostgreSQL trigger (`trg_update_user_study_spot`, defined in [`20260414300001_auto_update_study_spot.sql`](https://github.com/Shota-Gen/cherry-pie/blob/main/supabase/migrations/20260414300001_auto_update_study_spot.sql)) fires on every location update and calls `update_user_study_spot()` -- a PostGIS function that uses `ST_Contains` to auto-set the `study_spot` column to whichever geofenced spot contains the user's coordinates (or NULL if none)
 
 ### Map View Display
-[`MapView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Tabs/MapView.swift) renders study spots as blue polygon overlays with centroid labels, and shows active friends as green person icon annotations. Auto-refreshes every 30 seconds.
+[`MapView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Tabs/MapView.swift) renders study spots as blue polygon overlays with centroid labels, and shows active friends as green person icon annotations. Auto-refreshes every 30 seconds.
 
 ---
 
 ## 5) Private Study Sessions (FastAPI Backend)
 
-**Router:** [`backend-api/routers/sessions.py`](https://github.com/nicorivas/cherry-pie/blob/main/backend-api/routers/sessions.py) (prefix: `/sessions`)
+**Router:** [`backend-api/routers/sessions.py`](https://github.com/Shota-Gen/cherry-pie/blob/main/backend-api/routers/sessions.py) (prefix: `/sessions`)
 
 ### 5.1 Create Private Session
 - **Endpoint:** `POST /sessions/private`
@@ -153,9 +153,9 @@ Study spot data lives in Supabase (PostGIS geofences), but queries are routed th
 - **Backend logic:**
   1. Inserts row into `sessions` table
   2. Inserts `session_members` rows (status: pending) for each invitee
-  3. Sends Google Calendar invites (best-effort) via [`google_calendar_invite.py`](https://github.com/nicorivas/cherry-pie/blob/main/backend-api/services/google_calendar_invite.py)
+  3. Sends Google Calendar invites (best-effort) via [`google_calendar_invite.py`](https://github.com/Shota-Gen/cherry-pie/blob/main/backend-api/services/google_calendar_invite.py)
 - **Response (200):** session object with member list
-- **iOS caller:** [`SessionService.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/SessionService.swift) -- `createSession()`
+- **iOS caller:** [`SessionService.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/SessionService.swift) -- `createSession()`
 
 ### 5.2 Get Session by ID
 - **Endpoint:** `GET /sessions/{session_id}`
@@ -173,13 +173,13 @@ Study spot data lives in Supabase (PostGIS geofences), but queries are routed th
   ```
 - **Backend logic:** Updates `session_members` status and `responded_at` timestamp
 - **Response:** updated status confirmation
-- **iOS caller:** [`SessionInviteService.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/SessionInviteService.swift) -- `acceptInvite()`, `declineInvite()`
+- **iOS caller:** [`SessionInviteService.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/SessionInviteService.swift) -- `acceptInvite()`, `declineInvite()`
 
 ---
 
 ## 6) Smart Scheduling (FastAPI Backend + Gemini LLM)
 
-**Router:** [`backend-api/routers/scheduler.py`](https://github.com/nicorivas/cherry-pie/blob/main/backend-api/routers/scheduler.py) (prefix: `/scheduler`)
+**Router:** [`backend-api/routers/scheduler.py`](https://github.com/Shota-Gen/cherry-pie/blob/main/backend-api/routers/scheduler.py) (prefix: `/scheduler`)
 
 ### 6.1 Store Google Calendar Token
 - **Endpoint:** `POST /scheduler/store-token`
@@ -193,7 +193,7 @@ Study spot data lives in Supabase (PostGIS geofences), but queries are routed th
   ```
 - **Backend logic:** Exchanges the server auth code for access + refresh tokens via Google OAuth, upserts into `external_auth_tokens` table
 - **Response:** `{ "stored": true }`
-- **iOS caller:** [`SessionService.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/SessionService.swift) -- `storeGoogleToken()`
+- **iOS caller:** [`SessionService.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/SessionService.swift) -- `storeGoogleToken()`
 
 ### 6.2 Check Calendar Connection Status
 - **Endpoint:** `POST /scheduler/calendar-status`
@@ -224,8 +224,8 @@ Study spot data lives in Supabase (PostGIS geofences), but queries are routed th
   ```
 - **Backend logic:**
   1. Fetches stored OAuth tokens from `external_auth_tokens` for all participants
-  2. Queries Google Calendar FreeBusy API via [`google_calendar.py`](https://github.com/nicorivas/cherry-pie/blob/main/backend-api/services/google_calendar.py) to get busy blocks
-  3. Calls Gemini 2.5 Flash via [`gemini_scheduler.py`](https://github.com/nicorivas/cherry-pie/blob/main/backend-api/services/gemini_scheduler.py) with function calling (`suggest_study_slots` tool) to analyze availability and rank time slots
+  2. Queries Google Calendar FreeBusy API via [`google_calendar.py`](https://github.com/Shota-Gen/cherry-pie/blob/main/backend-api/services/google_calendar.py) to get busy blocks
+  3. Calls Gemini 2.5 Flash via [`gemini_scheduler.py`](https://github.com/Shota-Gen/cherry-pie/blob/main/backend-api/services/gemini_scheduler.py) with function calling (`suggest_study_slots` tool) to analyze availability and rank time slots
   4. Returns up to 5 AI-ranked time slot suggestions
 - **Response (200):**
   ```json
@@ -243,18 +243,18 @@ Study spot data lives in Supabase (PostGIS geofences), but queries are routed th
     "source": "ai"
   }
   ```
-- **iOS caller:** [`SessionService.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/SessionService.swift) -- `getSuggestedSlots()` with `getSuggestedSlotsLocal()` as offline fallback
+- **iOS caller:** [`SessionService.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/SessionService.swift) -- `getSuggestedSlots()` with `getSuggestedSlotsLocal()` as offline fallback
 
 ---
 
 ## 7) Session Invite Handling (iOS-side, direct Supabase + Backend)
 
-- **Implementation:** [`SessionInviteService.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/SessionInviteService.swift)
+- **Implementation:** [`SessionInviteService.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/SessionInviteService.swift)
 - **Methods:**
   - `getPendingInvites()` -- queries `session_members` (where status=pending for current user), hydrates session details and creator profiles from Supabase
   - `acceptInvite(sessionId)` -- calls `PATCH /sessions/{id}/respond` with action "accept"
   - `declineInvite(sessionId)` -- calls `PATCH /sessions/{id}/respond` with action "decline"
-- **UI:** [`SessionInviteRowView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/SessionInviteRowView.swift), [`SessionAcceptedModal.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/SessionAcceptedModal.swift)
+- **UI:** [`SessionInviteRowView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/SessionInviteRowView.swift), [`SessionAcceptedModal.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/SessionAcceptedModal.swift)
 
 ---
 
@@ -262,7 +262,7 @@ Study spot data lives in Supabase (PostGIS geofences), but queries are routed th
 
 AR navigation is entirely peer-to-peer using Apple frameworks. No backend coordination is needed.
 
-- **Implementation:** [`NearbyNavigationService.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/NearbyNavigationService.swift) (~500 lines)
+- **Implementation:** [`NearbyNavigationService.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/NearbyNavigationService.swift) (~500 lines)
 - **Pipeline:**
   1. MultipeerConnectivity discovers nearby peers and establishes a data channel
   2. Both devices exchange NearbyInteraction discovery tokens
@@ -271,7 +271,7 @@ AR navigation is entirely peer-to-peer using Apple frameworks. No backend coordi
   5. AR view renders compass arrow, distance pill, and off-screen indicator
 - **Navigation Modes:** UWB Direct, UWB Multilateration, GPS Fallback
 - **State Machine:** Inactive -> Broadcasting -> Searching -> Discovered -> Navigating
-- **UI:** [`ARNavigationSelectFriendView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/AR/ARNavigationSelectFriendView.swift), [`ARNavigationView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/AR/ARNavigationView.swift)
+- **UI:** [`ARNavigationSelectFriendView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/AR/ARNavigationSelectFriendView.swift), [`ARNavigationView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/AR/ARNavigationView.swift)
 
 ---
 

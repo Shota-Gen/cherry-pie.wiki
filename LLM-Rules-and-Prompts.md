@@ -21,12 +21,12 @@
 - **LLM Name:** Gemini 2.5 Flash
 	**Provider:** Google (via `google-genai` SDK)
 	**Purpose:** Powers the **Smart Scheduler** feature. When a user creates a private study session, the backend fetches Google Calendar FreeBusy data for all participants, then calls Gemini 2.5 Flash with structured function calling to analyze availability windows and suggest up to 5 ranked time slots. Each slot includes a score, reasoning, and lists of available/busy participants.
-	**Code:** [`backend-api/services/gemini_scheduler.py`](https://github.com/nicorivas/cherry-pie/blob/main/backend-api/services/gemini_scheduler.py)
+	**Code:** [`backend-api/services/gemini_scheduler.py`](https://github.com/Shota-Gen/cherry-pie/blob/main/backend-api/services/gemini_scheduler.py)
 	**Endpoint:** `POST /scheduler/suggest-times`
 	**Configuration:** Uses the `suggest_study_slots` function-calling tool definition so the LLM returns structured JSON. Temperature is set to produce deterministic, reliable scheduling suggestions.
 
 ## Rule File
-- **Link to rule file:** [`ios-app/studyconnect/RULES.md`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/RULES.md)
+- **Link to rule file:** [`ios-app/studyconnect/RULES.md`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/RULES.md)
 - **Summary of key rules:**
   - **Modern Swift & SwiftUI conventions only** (Swift 5.9+, prefer Swift 6.2-compatible patterns).
   - **State Management:** Use `@Observable` over `ObservableObject`; prefer `@State` and `@Environment` instead of `@StateObject`, `@ObservedObject`, `@EnvironmentObject`, and `@Published`.

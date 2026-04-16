@@ -36,18 +36,18 @@ Flow map:
 ### App Entry and Authentication
 | View | File | Description |
 |------|------|-------------|
-| App Entry | [`studyconnectApp.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/studyconnectApp.swift) | Injects `SupabaseManager` into environment |
-| Content Router | [`ContentView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Core/ContentView.swift) | Shows `TabView` if authenticated, `LoginView` if not |
-| Login | [`LoginView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Core/LoginView.swift) | Branded Google Sign-In screen with app logo |
+| App Entry | [`studyconnectApp.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/studyconnectApp.swift) | Injects `SupabaseManager` into environment |
+| Content Router | [`ContentView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Core/ContentView.swift) | Shows `TabView` if authenticated, `LoginView` if not |
+| Login | [`LoginView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Core/LoginView.swift) | Branded Google Sign-In screen with app logo |
 
 **Design rationale:** Login uses Google Sign-In at app entry (not deep in the session flow) so the Calendar OAuth scopes are acquired upfront. This was a direct change from usability testing -- previously, users had to authenticate again inside the session creation flow, causing confusion. Single sign-in eliminates duplicate auth friction.
 
 ### Tab Navigation (Main Screens)
 | View | File | Description |
 |------|------|-------------|
-| Map | [`MapView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Tabs/MapView.swift) | MapKit map with study spot polygons (blue overlays + centroid labels), active friend annotations (green person icons), user location dot, AR navigation banner |
-| Friends | [`FriendsView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Tabs/FriendsView.swift) | Incoming friend requests (accept/decline), "Create Session" button, pending session invites, sorted friend list |
-| Profile | [`ProfileView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Tabs/ProfileView.swift) | Avatar, display name, UID (copy-to-clipboard for friend adding), Edit Profile link, Ghost Mode toggle, Sign Out |
+| Map | [`MapView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Tabs/MapView.swift) | MapKit map with study spot polygons (blue overlays + centroid labels), active friend annotations (green person icons), user location dot, AR navigation banner |
+| Friends | [`FriendsView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Tabs/FriendsView.swift) | Incoming friend requests (accept/decline), "Create Session" button, pending session invites, sorted friend list |
+| Profile | [`ProfileView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Tabs/ProfileView.swift) | Avatar, display name, UID (copy-to-clipboard for friend adding), Edit Profile link, Ghost Mode toggle, Sign Out |
 
 **Map design rationale:** The map renders study spot geofences as semi-transparent blue polygons so users can see building boundaries at a glance. Friend annotations use a distinct green person icon (not the same blue as spots) for visual separation. The map auto-refreshes every 30 seconds to keep the view live without excessive network usage. The AR navigation banner appears at the top of the map when friends are nearby, providing a contextual entry point rather than a permanent button.
 
@@ -58,9 +58,9 @@ Flow map:
 ### Session Creation Flow
 | View | File | Description |
 |------|------|-------------|
-| Select Friends | [`SelectFriendsView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Session/SelectFriendsView.swift) | Multi-select checkmarks on friend list, "Session Details" button |
-| Session Details | [`SessionDetailsView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Session/SessionDetailsView.swift) | Custom calendar date range picker, duration slider (1-8h), earliest start / latest end time pickers |
-| Find Availability | [`FindAvailabilityView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Session/FindAvailabilityView.swift) | Calls Smart Scheduler API, shows loading/error states, displays AI-ranked time slots grouped by day with availability badges, slot selection, "Send Invites" button |
+| Select Friends | [`SelectFriendsView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Session/SelectFriendsView.swift) | Multi-select checkmarks on friend list, "Session Details" button |
+| Session Details | [`SessionDetailsView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Session/SessionDetailsView.swift) | Custom calendar date range picker, duration slider (1-8h), earliest start / latest end time pickers |
+| Find Availability | [`FindAvailabilityView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Session/FindAvailabilityView.swift) | Calls Smart Scheduler API, shows loading/error states, displays AI-ranked time slots grouped by day with availability badges, slot selection, "Send Invites" button |
 
 **Session flow design rationale:** The session creation flow is deliberately multi-step (select friends -> set constraints -> view suggestions -> confirm) rather than a single dense form. This step-by-step wizard approach was chosen because:
 1. **Cognitive load:** Scheduling involves multiple decisions (who, when, how long). Breaking it into steps lets users focus on one decision at a time.
@@ -72,34 +72,34 @@ The Find Availability screen shows AI-powered vs Quick badges to indicate whethe
 ### Friends Management
 | View | File | Description |
 |------|------|-------------|
-| Add Friend | [`AddFriendView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Friends/AddFriendView.swift) | Text field for UID entry, sends friend request, success confirmation modal |
-| Delete Friends | [`DeleteFriendsView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Friends/DeleteFriendsView.swift) | Multi-select friend list with red deletion UI, confirmation before delete |
+| Add Friend | [`AddFriendView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Friends/AddFriendView.swift) | Text field for UID entry, sends friend request, success confirmation modal |
+| Delete Friends | [`DeleteFriendsView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Friends/DeleteFriendsView.swift) | Multi-select friend list with red deletion UI, confirmation before delete |
 
 **Friend management design rationale:** Add Friend uses UID-based entry (rather than search) to preserve privacy -- users can only add friends they have explicitly shared their UID with. The success modal provides clear feedback that the request was sent. Delete Friends uses a multi-select pattern (rather than swipe-to-delete) because users may want to remove multiple friends at once, and the confirmation step prevents accidental deletions.
 
 ### Profile Editing
 | View | File | Description |
 |------|------|-------------|
-| Edit Profile | [`EditProfileView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Profile/EditProfileView.swift) | Editable fields for display name, major, university year; profile image (visual-only photo picker); Save button persists to Supabase |
+| Edit Profile | [`EditProfileView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Profile/EditProfileView.swift) | Editable fields for display name, major, university year; profile image (visual-only photo picker); Save button persists to Supabase |
 
 ### AR Navigation
 | View | File | Description |
 |------|------|-------------|
-| Select Friend for AR | [`ARNavigationSelectFriendView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/AR/ARNavigationSelectFriendView.swift) | Lists friends within discovery range, handles camera permission prompt, starts AR navigation |
-| AR Camera View | [`ARNavigationView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/AR/ARNavigationView.swift) | Full-screen AR camera with: compass arrow pointing toward friend, distance pill showing meters, off-screen directional indicator, debug label for navigation source (UWB/GPS) |
-| Friend Row | [`ARNavigationFriendRowView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/AR/ARNavigationFriendRowView.swift) | Row component for friend selection list |
+| Select Friend for AR | [`ARNavigationSelectFriendView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/AR/ARNavigationSelectFriendView.swift) | Lists friends within discovery range, handles camera permission prompt, starts AR navigation |
+| AR Camera View | [`ARNavigationView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/AR/ARNavigationView.swift) | Full-screen AR camera with: compass arrow pointing toward friend, distance pill showing meters, off-screen directional indicator, debug label for navigation source (UWB/GPS) |
+| Friend Row | [`ARNavigationFriendRowView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/AR/ARNavigationFriendRowView.swift) | Row component for friend selection list |
 
 **AR navigation design rationale:** The AR view uses a compass arrow overlay rather than a 3D beacon placed in the scene. This approach works regardless of whether the user has a LiDAR-equipped device and provides clear directional guidance even at longer distances. The distance pill gives precise numeric feedback, while the off-screen indicator tells users which direction to turn when the target is behind them. The debug label (showing UWB vs GPS source) is included for development transparency and can be hidden in production.
 
 ### Reusable Components
 | Component | File | Purpose |
 |-----------|------|---------|
-| AvatarView | [`AvatarView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/AvatarView.swift) | Circular avatar with remote image loading or deterministic-color initials fallback (8-color palette seeded by user ID) |
-| FriendRowView | [`FriendRowView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/FriendRowView.swift) | Friend list row: avatar, display name, current study spot, distance, optional checkmark for selection |
-| FriendRequestRowView | [`FriendRequestRowView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/FriendRequestRowView.swift) | Friend request card with sender info and accept/decline buttons |
-| SessionInviteRowView | [`SessionInviteRowView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/SessionInviteRowView.swift) | Session invite card showing sender, time range, accept/decline buttons |
-| SessionAcceptedModal | [`SessionAcceptedModal.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/SessionAcceptedModal.swift) | Confirmation modal after accepting a session invite |
-| DeleteFriendRowView | [`DeleteFriendRowView.swift`](https://github.com/nicorivas/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/DeleteFriendRowView.swift) | Friend row with red circle selection for batch deletion |
+| AvatarView | [`AvatarView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/AvatarView.swift) | Circular avatar with remote image loading or deterministic-color initials fallback (8-color palette seeded by user ID) |
+| FriendRowView | [`FriendRowView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/FriendRowView.swift) | Friend list row: avatar, display name, current study spot, distance, optional checkmark for selection |
+| FriendRequestRowView | [`FriendRequestRowView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/FriendRequestRowView.swift) | Friend request card with sender info and accept/decline buttons |
+| SessionInviteRowView | [`SessionInviteRowView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/SessionInviteRowView.swift) | Session invite card showing sender, time range, accept/decline buttons |
+| SessionAcceptedModal | [`SessionAcceptedModal.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/SessionAcceptedModal.swift) | Confirmation modal after accepting a session invite |
+| DeleteFriendRowView | [`DeleteFriendRowView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/Components/DeleteFriendRowView.swift) | Friend row with red circle selection for batch deletion |
 
 ---
 
