@@ -86,10 +86,10 @@ The Find Availability screen shows AI-powered vs Quick badges to indicate whethe
 | View | File | Description |
 |------|------|-------------|
 | Select Friend for AR | [`ARNavigationSelectFriendView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/AR/ARNavigationSelectFriendView.swift) | Lists friends within discovery range, handles camera permission prompt, starts AR navigation |
-| AR Camera View | [`ARNavigationView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/AR/ARNavigationView.swift) | Full-screen AR camera with: compass arrow pointing toward friend, distance pill showing meters, off-screen directional indicator, debug label for navigation source (UWB/GPS) |
+| AR Camera View | [`ARNavigationView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/AR/ARNavigationView.swift) | Full-screen AR camera featuring both a 3D target beacon (a dynamically scaling sphere placed in the real world) and a 2D compass UI (directional arrow, distance pill, off-screen indicator). |
 | Friend Row | [`ARNavigationFriendRowView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/AR/ARNavigationFriendRowView.swift) | Row component for friend selection list |
 
-**AR navigation design rationale:** The AR view uses a compass arrow overlay rather than a 3D beacon placed in the scene. This approach works regardless of whether the user has a LiDAR-equipped device and provides clear directional guidance even at longer distances. The distance pill gives precise numeric feedback, while the off-screen indicator tells users which direction to turn when the target is behind them. The debug label (showing UWB vs GPS source) is included for development transparency and can be hidden in production.
+**AR navigation design rationale:** The AR view combines 3D spatial rendering with a 2D fallback UI to provide optimal guidance under all conditions. In the 3D space, a colored sphere (dynamically sized based on distance, pulsing faster as you get closer) is anchored exactly at the target's real-world location. This gives immediate visual confirmation of depth. However, because 3D tracking can sometimes drift or the target might be out of frame, we paired it with a robust 2D UI layer: a responsive on-screen compass arrow that always points directly toward the friend, a distance pill providing precise numeric feedback, and an "off-screen" indicator commanding users to pan their camera when the target isn't visible.
 
 ### Reusable Components
 | Component | File | Purpose |
@@ -103,7 +103,7 @@ The Find Availability screen shows AI-powered vs Quick badges to indicate whethe
 
 ---
 
-## 3) Final Mockup Screens
+## 3) Final UI Screens
 
 ### Map Home
 <img src="Exported%20Figma/Map.png" alt="Map Screen" width="230" />
@@ -125,8 +125,9 @@ The Friends screen consolidates social management into a single scrollable view.
 <table>
 	<tr>
 		<td><img src="Exported%20Figma/Session_%20Select%20Friends.png" alt="Select Friends for Session" width="230" /></td>
+		<td><img src="Exported%20Figma/Session%20Details 1.png" alt="Session Details" width="230" /></td>
+		<td><img src="Exported%20Figma/Session%20Details 2.png" alt="Session Details" width="230" /></td>
 		<td><img src="Exported%20Figma/Find%20Availability.png" alt="Find Availability" width="230" /></td>
-		<td><img src="Exported%20Figma/Session%20Details.png" alt="Session Details" width="230" /></td>
 	</tr>
 </table>
 
@@ -152,7 +153,7 @@ The Profile screen leads with the user's avatar and name for identity confirmati
 	</tr>
 </table>
 
-AR navigation is triggered contextually: (1) a banner appears on the map when friends are nearby, (2) the user selects which friend to navigate to, (3) the AR camera view shows a compass arrow pointing toward the friend with a distance readout. The camera permission prompt appears only on first use. The AR view uses a full-screen camera feed with minimal UI overlay to maximize spatial context.
+AR navigation is triggered contextually: (1) a banner appears on the map when friends are nearby, (2) the user selects which friend to navigate to, (3) the AR camera view launches. The camera view projects a 3D sphere into the physical space marking the friend's exact location, growing and pulsing dynamically to indicate proximity as the user gets closer. Simultaneously, a 2D compass arrow and distance readout continuously guide the user, ensuring navigation remains seamless even if the 3D anchor is off-screen.
 
 ---
 

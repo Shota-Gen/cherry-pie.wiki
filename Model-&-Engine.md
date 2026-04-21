@@ -99,42 +99,37 @@ Precise location begins when a user taps the AR navigation banner on the map. Th
 1. **Discovery:** Uses MultipeerConnectivity to discover nearby peers and establish a data channel.
 2. **Token Exchange:** Both devices share their NearbyInteraction discovery tokens over the MultipeerConnectivity channel.
 3. **UWB Ranging:** NearbyInteraction provides sub-meter distance and direction (azimuth/elevation) between devices.
-4. **Navigation Modes:** Supports three modes depending on hardware capability:
+4. **Navigation Modes:** Supports four modes depending on hardware capability:
    - UWB Direct: precise distance + direction from NearbyInteraction
    - UWB Multilateration: position estimation from multiple UWB distance readings
+   - UWB Distance Only: distance from multiple UWB distance readings
    - GPS Fallback: uses CoreLocation coordinates when UWB is unavailable
 5. **State Machine:** Inactive -> Broadcasting -> Searching -> Discovered -> Navigating
 
 Both devices stream barometer readings via CoreMotion for altitude calibration. The navigation state machine handles connection drops, peer departure, and mode transitions.
 
-## AR Navigation
+## AR Navigation Engine
 
-Once the navigation service establishes a connection, the AR view renders a directional guide to the target friend.
+Once the `MultipeerConnectivity` service establishes a token exchange, the AR engine spins up using an `ARWorldTrackingConfiguration` aligned to `gravityAndHeading`. The `ARNavigationView` acts as a host for the `ARBeaconViewContainer`, directly binding reality rendering cycles to Apple's native frameworks.
 
 **Code references:**
 - AR friend selection: [`ARNavigationSelectFriendView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/AR/ARNavigationSelectFriendView.swift) -- shows friends within discovery range, handles camera permission
 - AR navigation view: [`ARNavigationView.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Views/AR/ARNavigationView.swift) -- full-screen AR camera with compass arrow overlay, distance pill, off-screen indicator, and debug label showing navigation source (UWB vs GPS)
 - Camera permission: [`ARCameraPermissionService.swift`](https://github.com/Shota-Gen/cherry-pie/blob/main/ios-app/studyconnect/studyconnect/Services/ARCameraPermissionService.swift) -- tracks permission state via UserDefaults
 
-### Depth Handling (X-ray Effect)
-To ensure the beacon is always visible, depth-testing is disabled for the beacon material while the ghost walls write depth. This forces the beacon to render on top of the mesh.
+### Location Estimation & Multilateration
+While the camera tracks local space, the `NearbyNavigationService` continuously recalculates the best hypothesis of the target's position. It relies primarily on direct UWB distance and direction via `NINearbyObject`. However, when direction drops out but distance remains, it falls back to a spatial multilateration algorithm:
+1. **Validation**: It buffers the last 5 `ARCamera` coordinates alongside their corresponding UWB distances. It mathematically validates these points to ensure they form a proper 3D tetrahedron (via dot-product cross checks), ensuring noise hasn't produced a flat mathematical plane.
+2. **Least-Squares Solver**: Once validated, it structures an `A` and `y` matrix and computes a Least-Squares inversion (`invGram * At * y`) to solve the peer's relative coordinate in space.
 
-### Sensor Fusion Loop
-A 60 Hz sensor fusion loop interpolates UWB with accelerometer + gyroscope data (Kalman-style) to reduce jitter and keep the beacon stable. As distance decreases, the beacon scales or pulses to indicate arrival. At 1-1.5 meters, the app triggers haptic feedback and ends the UWB session.
+### Beacon Rendering & Animation
+The AR scene generation is entirely programmatic. When the session begins, it generates an `AnchorEntity` populated with two `MeshResource.generateSphere` spheres: a solid inner beacon and a translucent outer ring. The base color is calculated deterministically by hashing the target friend's username unicode scalars to randomly select from a unified palette.
 
-### Scene Reconstruction Shader (Implementation Notes)
-1. **Mesh Generation**: LiDAR provides a per-pixel depth map, generating a live mesh.
-2. **Shader Logic**:
-	- Fresnel edge highlights to keep walls visible at boundaries.
-	- Alpha blending for semi-transparency (e.g., alpha = 0.2).
-	- Optional wireframe overlay for a scanning aesthetic.
-3. **Render Order**:
-	- Camera feed
-	- Ghost walls (depth-write ON)
-	- Beacon (depth-test OFF)
+To animate the beacon, `ARNavigationView` subscribes to RealityKit's `SceneEvents.Update`:
+- **Exponential Smoothing**: The 3D anchor position doesn't teleport; it interpolates smoothly along a vector (`currentPos + (targetWorldPos - currentPos) * 0.15`) to damp raw UWB stuttering.
+- **Dynamic Scale & Pulsation**: The scale of both spheres is inversely proportional to distance. The translucent outer ring incorporates a sine wave modifier `(sin(self.pulsePhase) + 1.0) / 2.0`, causing the ring to pulse more frantically as the user converges on the target.
 
-### Sensor Fusion (Conceptual)
-1. Prediction: motion model projects where the beacon should be.
-2. Observation: UWB provides a noisy measurement.
-3. Fusion: the filter blends them, damping spikes.
-4. Result: a smooth, stable beacon.
+### Off-Screen Projection & Compass Bearing Math
+To determine if the user needs to turn their phone, the AR frame's camera matrix calls `projectPoint` to cast the 3D target coordinate onto the 2D bounding rect of the iOS screen. If the projected point falls outside the view frustum bounds, the Swift environment bindings trigger the "Look around" off-screen UI component.
+
+When UWB degrades completely and forces a GPS fallback, the UI compass arrow calculates its rotation by deriving a true-north bearing via continuous great-circle formulas between the user's `CLLocation` and the peer's `targetGPS`. It aligns the result seamlessly against `LocationManager.trueHeading` to guarantee the drawn arrow acts as a true localized compass.
