@@ -19,3 +19,6 @@ David’s primary contribution to StudyConnect was on architecting the app’s i
 
 ### Jeffrey
 Jeffrey worked on testing and researching how to use iPhone Ultra-Wideband (UWB) sensor to calculate a target’s position for our precise location feature. A big part of what Jeffrey did was looking into how we can estimate position using only distance information when we don’t have direction, specifically trying out triangulation methods and seeing what works and what doesn’t. Jeffrey also helped integrate the precise location feature into our app and tested it to see how well it performed and where its limits were. On top of coding and testing, Jeffrey also helped with usability testing and also helped record and edit the Skeletal Product demo showcase.
+
+### Josh
+Josh worked on constructing the backend, allowing frontend placeholder calls to be replaced with with real accesses to the Supabase Database. Josh also helped with testing feasibility of different UWB location estimation approaches. He also helped integrate Jeffrey's position estimation with the AR module, allowing AR development to work with a target variable that would continuously update to the app's best estimate of a location, whether it be with GPS or UWB.
