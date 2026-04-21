@@ -5,7 +5,7 @@
 - Ayah — Frontend, AR
 - Jawad — Frontend, AR
 - Josh — Precise Location
-- David — Google Sign-In, Handyman
+- David — Google Sign-In, Profile Data Management
 - Jeffrey — Precise Location
 - Anant — Sessions: (Google Calendar Integration, LLM Smart Scheduler)
 
