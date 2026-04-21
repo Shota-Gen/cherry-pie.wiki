@@ -22,3 +22,6 @@ Jeffrey worked on testing and researching how to use iPhone Ultra-Wideband (UWB)
 
 ### Josh
 Josh worked on constructing the backend, allowing frontend placeholder calls to be replaced with with real accesses to the Supabase Database. Josh also helped with testing feasibility of different UWB location estimation approaches. He also helped integrate Jeffrey's position estimation with the AR module, allowing AR development to work with a target variable that would continuously update to the app's best estimate of a location, whether it be with GPS or UWB.
+
+### Anant
+Anant engineered the end-to-end "sessions" feature for StudyConnect, serving as the primary architect for its comprehensive flow from the iOS frontend down to the backend API. He successfully integrated the Google Calendar API to automatically generate events complete with custom metadata—including session titles, locations, detailed descriptions, and toggleable Google Meet conference links. Additionally, Anant implemented the innovative LLM-powered Smart Scheduler, which processes natural language to intelligently coordinate and configure study sessions. His work involved developing the scheduling interfaces, handling user invitations and responses, and managing the backend data schema to ensure a seamless and robust event management experience for users.
